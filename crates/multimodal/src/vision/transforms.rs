@@ -5529,6 +5529,8 @@ pub(crate) struct ClipResizeScratch {
 
 impl ClipResizeScratch {
     /// Resizes `data` into caller-owned `out`, reusing `self.mid` when `par_threads <= 1`.
+    /// Overwrites `out` whole on `true`; on a size or length mismatch returns `false` leaving
+    /// `out` and `self.mid` untouched.
     pub(crate) fn resize_into(
         &mut self,
         kernels: &ClipBicubic,
