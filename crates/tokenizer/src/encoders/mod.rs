@@ -15,7 +15,9 @@ use crate::{
 };
 
 mod deepseek_common;
-pub(crate) use deepseek_common::{InvalidToolMessagesDisplay, PromptScratchHold};
+pub(crate) use deepseek_common::{
+    render_request_tools_schemas, InvalidToolMessagesDisplay, PromptScratchHold,
+};
 pub mod deepseek_v32;
 pub mod deepseek_v4;
 pub mod deepseek_v41;
