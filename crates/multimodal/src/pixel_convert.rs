@@ -1615,7 +1615,7 @@ mod neon {
         reason = "a build with AVX2 on for all of its code calls no kernel"
     )
 )]
-mod avx2 {
+pub(crate) mod avx2 {
     use core::arch::x86_64::{
         __m128i, __m256, __m256i, _mm256_add_epi32, _mm256_add_ps, _mm256_and_si256,
         _mm256_andnot_si256, _mm256_blend_epi16, _mm256_castps_si256, _mm256_castsi256_ps,
@@ -2225,7 +2225,7 @@ mod avx2 {
 
     #[inline]
     #[target_feature(enable = "avx2")]
-    pub(super) fn f32_words(
+    pub(crate) fn f32_words(
         chunk: [u8; 16],
         scale: __m256,
         offset: __m256,
